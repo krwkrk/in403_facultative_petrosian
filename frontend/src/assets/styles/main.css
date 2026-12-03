@@ -1,0 +1,203 @@
+:root {
+  --fac-primary: #1e3a5f;
+  --fac-primary-dark: #152a45;
+  --fac-primary-soft: #e7eef7;
+  --fac-accent: #f2b84b;
+  --fac-bg: #f4f6fa;
+  --fac-border: #dfe4ec;
+  --fac-text-muted: #6b7686;
+  --bs-primary: #1e3a5f;
+  --bs-primary-rgb: 30, 58, 95;
+  --bs-link-color: #1e3a5f;
+  --bs-link-color-rgb: 30, 58, 95;
+  --bs-link-hover-color: #152a45;
+  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--fac-bg);
+  color: #1f2933;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--fac-primary);
+  --bs-btn-border-color: var(--fac-primary);
+  --bs-btn-hover-bg: var(--fac-primary-dark);
+  --bs-btn-hover-border-color: var(--fac-primary-dark);
+  --bs-btn-active-bg: var(--fac-primary-dark);
+  --bs-btn-active-border-color: var(--fac-primary-dark);
+  --bs-btn-disabled-bg: var(--fac-primary);
+  --bs-btn-disabled-border-color: var(--fac-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--fac-primary);
+  --bs-btn-border-color: var(--fac-primary);
+  --bs-btn-hover-bg: var(--fac-primary);
+  --bs-btn-hover-border-color: var(--fac-primary);
+  --bs-btn-active-bg: var(--fac-primary);
+  --bs-btn-active-border-color: var(--fac-primary);
+}
+
+.btn-accent {
+  background-color: var(--fac-accent);
+  border-color: var(--fac-accent);
+  color: #1f2933;
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: #e5a733;
+  border-color: #e5a733;
+  color: #1f2933;
+}
+
+.text-primary {
+  color: var(--fac-primary) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #6f8fb8;
+  box-shadow: 0 0 0 0.2rem rgba(30, 58, 95, 0.15);
+}
+
+.card-panel {
+  background: #fff;
+  border: 1px solid var(--fac-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.page-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--fac-primary);
+  margin-bottom: 0.25rem;
+}
+
+.page-header p {
+  color: var(--fac-text-muted);
+  margin-bottom: 0;
+}
+
+.table-fac {
+  margin-bottom: 0;
+}
+
+.table-fac thead th {
+  background-color: var(--fac-primary-soft);
+  color: var(--fac-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--fac-border);
+  white-space: nowrap;
+}
+
+.table-fac td {
+  vertical-align: middle;
+}
+
+.table-fac tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fac-primary-soft);
+  color: var(--fac-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.avatar-lg {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.4rem;
+}
+
+.stat-card .stat-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background-color: var(--fac-primary-soft);
+  color: var(--fac-primary);
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fac-primary);
+}
+
+.badge-role {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.detail-label {
+  color: var(--fac-text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.15rem;
+}
+
+.text-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.auth-wrapper {
+  max-width: 440px;
+  margin: 1.5rem auto 0;
+}
+
+.toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2000;
+  width: min(380px, calc(100vw - 2rem));
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.btn:hover,
+.navbar a:hover {
+  text-decoration: none;
+}

@@ -7,6 +7,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import ua.com.reactive.in403_facultative_petrosian.dto.UserInfo;
 import ua.com.reactive.in403_facultative_petrosian.entity.RolesHasUsers;
 import ua.com.reactive.in403_facultative_petrosian.entity.User;
 import ua.com.reactive.in403_facultative_petrosian.repository.RoleRepository;
@@ -40,6 +41,16 @@ public class UserService implements ReactiveUserDetailsService {
                                     return user;
                                 })
                 );
+    }
+
+    public Flux<UserInfo> findAllWithRoles() {
+        return userRepository.findAll()
+                .sort((a, b) -> a.getId().compareTo(b.getId()))
+                .concatMap(user -> getAuthorities(user.getId())
+                        .map(GrantedAuthority::getAuthority)
+                        .sort()
+                        .collectList()
+                        .map(roles -> new UserInfo(user.getId(), user.getUsername(), roles)));
     }
 
     public Mono<User> register(String username, String password) {
